@@ -44,17 +44,20 @@ final class AtlasFoodIcon {
 
     /** A golden rim over the drumstick's outline: the hidden saturation; {@code half} rims the right side only. */
     static void rim(GuiGraphicsExtractor g, int x, int y, boolean half, int alpha) {
+        AtlasShapes pixels = new AtlasShapes();
         for (int row = 0; row < SHAPE.length; row++) {
             String line = SHAPE[row];
             for (int col = half ? HALF_FROM : 0; col < line.length(); col++) {
                 if (line.charAt(col) == '#') {
-                    g.fill(x + col, y + row, x + col + 1, y + row + 1, (alpha << 24) | (RIM & 0xFFFFFF));
+                    pixels.rect(x + col, y + row, x + col + 1, y + row + 1, (alpha << 24) | (RIM & 0xFFFFFF));
                 }
             }
         }
+        pixels.draw(g);
     }
 
     private static void draw(GuiGraphicsExtractor g, int x, int y, int[] colors, int from, int alpha) {
+        AtlasShapes pixels = new AtlasShapes();
         for (int row = 0; row < SHAPE.length; row++) {
             String line = SHAPE[row];
             for (int col = from; col < line.length(); col++) {
@@ -67,9 +70,10 @@ final class AtlasFoodIcon {
                     default -> 0;
                 };
                 if (color != 0) {
-                    g.fill(x + col, y + row, x + col + 1, y + row + 1, (alpha << 24) | (color & 0xFFFFFF));
+                    pixels.rect(x + col, y + row, x + col + 1, y + row + 1, (alpha << 24) | (color & 0xFFFFFF));
                 }
             }
         }
+        pixels.draw(g);
     }
 }

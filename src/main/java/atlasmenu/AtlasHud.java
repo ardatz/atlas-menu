@@ -500,6 +500,7 @@ public final class AtlasHud {
     private static void icon(GuiGraphicsExtractor g, String[] shape, int x, int y, int color, int filled) {
         int light = mix(color, 0xFFFFFFFF, 0.55f);
         int dark = mix(color, 0xFF000000, 0.3f);
+        AtlasShapes pixels = new AtlasShapes(); // one element for the whole icon, not one per pixel
         for (int row = 0; row < shape.length; row++) {
             String line = shape[row];
             for (int col = 0; col < line.length(); col++) {
@@ -508,9 +509,10 @@ public final class AtlasHud {
                     continue;
                 }
                 int argb = c == '#' ? OUTLINE : col >= filled ? EMPTY : c == '*' ? light : c == '-' ? dark : color;
-                g.fill(x + col, y + row, x + col + 1, y + row + 1, argb);
+                pixels.rect(x + col, y + row, x + col + 1, y + row + 1, argb);
             }
         }
+        pixels.draw(g);
     }
 
     private static void small(GuiGraphicsExtractor g, Font font, String text, int x, int y, int color) {

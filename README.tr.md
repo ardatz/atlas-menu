@@ -65,7 +65,7 @@ Minecraft **26.3** (Fabric) için istemci tarafı bir arayüz modu: ana menüyü
 
 ## Kurulum
 
-Fabric Loader 0.20 veya üzeri ve Java 25 gerekir. `atlas-menu-1.0.1.jar` dosyasını `mods/` klasörüne koyun.
+Fabric Loader 0.20 veya üzeri ve Java 25 gerekir. `atlas-menu-1.0.2.jar` dosyasını `mods/` klasörüne koyun.
 
 ## Derleme
 
