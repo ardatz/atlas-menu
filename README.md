@@ -65,7 +65,7 @@ A client-side UI mod for Minecraft **26.3** (Fabric): it redesigns the title scr
 
 ## Installation
 
-Needs Fabric Loader 0.20 or newer and Java 25. Download `atlas-menu-1.0.2.jar` from the
+Needs Fabric Loader 0.20 or newer and Java 25. Download `atlas-menu-1.0.3.jar` from the
 [releases](https://github.com/ardatz/atlas-menu/releases/latest) and put it into your `mods/` folder.
 
 ## Building
@@ -80,3 +80,5 @@ The jar is written to `build/libs/`.
 
 [GPL-3.0-only](LICENSE). The Adwaita Sans font is distributed under its own licence:
 [licence text](src/main/resources/assets/atlasmenu/font/adwaita_sans_license.txt).
+
+On start the mod asks GitHub for the newest release and offers it on the main menu; nothing is downloaded unless you press Update. `-Datlas.update=false` turns this off.

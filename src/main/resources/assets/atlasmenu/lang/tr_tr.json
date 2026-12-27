@@ -254,5 +254,11 @@
   "atlasmenu.t.Üstteki dil arayüzde görünür. Eşya araması hepsinde çalışır.": "Üstteki dil arayüzde görünür. Eşya araması hepsinde çalışır.",
   "atlasmenu.t.Orijinal Minecraft görünümü": "Orijinal Minecraft görünümü",
   "atlasmenu.t.HUD": "HUD",
-  "atlasmenu.t.Fare kolaylıkları": "Fare kolaylıkları"
+  "atlasmenu.t.Fare kolaylıkları": "Fare kolaylıkları",
+  "atlasmenu.t.Yeni sürüm var: %s. Güncellensin mi?": "Yeni sürüm var: %s. Güncellensin mi?",
+  "atlasmenu.t.Güncelle": "Güncelle",
+  "atlasmenu.t.Sonra": "Sonra",
+  "atlasmenu.t.İndiriliyor...": "İndiriliyor...",
+  "atlasmenu.t.İndirildi. Oyunu kapatınca kurulacak.": "İndirildi. Oyunu kapatınca kurulacak.",
+  "atlasmenu.t.Güncelleme indirilemedi. Daha sonra yeniden sorulacak.": "Güncelleme indirilemedi. Daha sonra yeniden sorulacak."
 }

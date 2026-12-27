@@ -254,5 +254,11 @@
   "atlasmenu.t.Üstteki dil arayüzde görünür. Eşya araması hepsinde çalışır.": "The top one is shown. Item search works in all of them.",
   "atlasmenu.t.Orijinal Minecraft görünümü": "Original Minecraft look",
   "atlasmenu.t.HUD": "HUD",
-  "atlasmenu.t.Fare kolaylıkları": "Mouse tweaks"
+  "atlasmenu.t.Fare kolaylıkları": "Mouse tweaks",
+  "atlasmenu.t.Yeni sürüm var: %s. Güncellensin mi?": "A new version is out: %s. Update?",
+  "atlasmenu.t.Güncelle": "Update",
+  "atlasmenu.t.Sonra": "Later",
+  "atlasmenu.t.İndiriliyor...": "Downloading...",
+  "atlasmenu.t.İndirildi. Oyunu kapatınca kurulacak.": "Downloaded. It is installed when you close the game.",
+  "atlasmenu.t.Güncelleme indirilemedi. Daha sonra yeniden sorulacak.": "The update could not be downloaded. You will be asked again later."
 }

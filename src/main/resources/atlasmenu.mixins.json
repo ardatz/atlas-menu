@@ -18,6 +18,7 @@
     "ScreenAccessor",
     "ContainerToolsMixin",
     "CompassTickMixin",
+    "UpdateTickMixin",
     "CompassKeyMixin",
     "CompassBedMixin",
     "ChatComponentMixin",

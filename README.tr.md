@@ -65,7 +65,7 @@ Minecraft **26.3** (Fabric) için istemci tarafı bir arayüz modu: ana menüyü
 
 ## Kurulum
 
-Fabric Loader 0.20 veya üzeri ve Java 25 gerekir. `atlas-menu-1.0.2.jar` dosyasını `mods/` klasörüne koyun.
+Fabric Loader 0.20 veya üzeri ve Java 25 gerekir. `atlas-menu-1.0.3.jar` dosyasını `mods/` klasörüne koyun.
 
 ## Derleme
 
@@ -79,3 +79,5 @@ Jar `build/libs/` içinde oluşur.
 
 [GPL-3.0-only](LICENSE). Adwaita Sans yazı tipi kendi lisansıyla dağıtılır:
 [lisans metni](src/main/resources/assets/atlasmenu/font/adwaita_sans_license.txt).
+
+Mod açılışta GitHub'daki son sürüme bakar ve ana menüde sorar; **Güncelle** demeden bir şey indirilmez. `-Datlas.update=false` bunu kapatır.
