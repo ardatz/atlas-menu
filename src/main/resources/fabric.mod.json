@@ -1,0 +1,2 @@
+{"schemaVersion":1,"id":"atlasmenu","version":"1.0.0","name":"Atlas Menu","description":"Ana menuyu bastan yaratir.","environment":"client","license": "GPL-3.0-only",
+ "mixins":["atlasmenu.mixins.json"],"depends":{"fabricloader":">=0.20.0","minecraft":"~26.3","java":">=25"}}

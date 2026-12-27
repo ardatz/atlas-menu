@@ -1,0 +1,12 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT' }
+version = '1.0.0'
+base { archivesName = 'atlas-menu' }
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+}
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
+
+jar {
+    from('LICENSE')
+}

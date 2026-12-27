@@ -1,0 +1,45 @@
+# build and run output
+run/
+build/
+out/
+.gradle/
+*.class
+*.log
+logs/
+crash-reports/
+
+# editors and system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# backups
+*.yedek
+*.bak
+*.orig
+*.tmp
+
+# keys and secrets: never commit
+.env
+.env.*
+*.key
+*.pem
+*.ppk
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+ssh-key*
+known_hosts
+*secret*
+*token*
+*credentials*
+local.properties
+
+# working notes, kept local
+/API*.txt
+/SPEC*.md
