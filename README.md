@@ -1,81 +1,82 @@
 # Atlas Menu
 
-Minecraft **26.3** (Fabric) için istemci tarafı bir arayüz modu: ana menüyü, menüleri, envanteri ve HUD'u yeniden tasarlar.
+**English** · [Türkçe](README.tr.md)
 
-*A client-side UI mod for Minecraft 26.3 (Fabric): a redesigned title screen, menus, inventory and HUD.*
+A client-side UI mod for Minecraft **26.3** (Fabric): it redesigns the title screen, menus, inventory and HUD.
 
-![Ana menü](docs/ekran/main-menu.jpg)
+![Main menu](docs/ekran/main-menu.jpg)
 
-## Özellikler
+## Features
 
-- Yeni ana menü, duraklatma menüsü, ayarlar, dünya ve sunucu listeleri
-- Yeniden düzenlenmiş envanter, sandık, tarif kitabı ve yaratıcı mod envanteri
-- Tema, HUD ayarları, yakınlaştırma, pusula ve kayıtlı yerler
-- Sandık sıralama ve fareyle hızlı eşya taşıma
-- Türkçe ve İngilizce
+- New title screen, pause menu, settings, world list and server list
+- Redesigned inventory, chests, recipe book and creative inventory
+- Themes and colour profiles, HUD settings, zoom, compass and saved places
+- Chest search and sorting, faster item moving with the mouse
+- English and Turkish
 
-## Ekran görüntüleri
+## Screenshots
 
-### Ayarlar
-![Ayarlar](docs/ekran/settings.jpg)
+### HUD settings
+![HUD settings](docs/ekran/hud-settings.jpg)
 
-### Ses ayarları
-![Ses ayarları](docs/ekran/sound.jpg)
+### Theme and colours
+![Theme and colours](docs/ekran/theme.jpg)
 
-### Dünyalar
-![Dünyalar](docs/ekran/worlds.jpg)
+### Colour profiles
 
-### Sunucular
-![Sunucular](docs/ekran/servers.jpg)
+| | |
+|---|---|
+| **Ocean**<br>![Ocean](docs/ekran/color-ocean.jpg) | **Forest**<br>![Forest](docs/ekran/color-forest.jpg) |
+| **Crimson**<br>![Crimson](docs/ekran/color-crimson.jpg) | **Sunset**<br>![Sunset](docs/ekran/color-sunset.jpg) |
+| **Rose**<br>![Rose](docs/ekran/color-rose.jpg) | **Rainbow**<br>![Rainbow](docs/ekran/color-rainbow.jpg) |
+
+### Chest: search, sort, dump
+![Chest: search, sort, dump](docs/ekran/chest.jpg)
+
+### Language screen
+![Language screen](docs/ekran/language.jpg)
+
+### Saved places
+![Saved places](docs/ekran/places.jpg)
+
+### Settings
+![Settings](docs/ekran/settings.jpg)
+
+### Sound options
+![Sound options](docs/ekran/sound.jpg)
+
+### Worlds
+![Worlds](docs/ekran/worlds.jpg)
+
+### Servers
+![Servers](docs/ekran/servers.jpg)
 
 ### HUD
 ![HUD](docs/ekran/hud.jpg)
 
-### Duraklatma menüsü
-![Duraklatma menüsü](docs/ekran/pause.jpg)
+### Pause menu
+![Pause menu](docs/ekran/pause.jpg)
 
-### Envanter
-![Envanter](docs/ekran/inventory.jpg)
+### Inventory
+![Inventory](docs/ekran/inventory.jpg)
 
-### Yaratıcı mod
-![Yaratıcı mod](docs/ekran/creative.jpg)
+### Creative inventory
+![Creative inventory](docs/ekran/creative.jpg)
 
-### HUD ayarları
-![HUD ayarları](docs/ekran/hud-settings.jpg)
+## Installation
 
-### Tema ve renkler
-![Tema ve renkler](docs/ekran/theme.jpg)
+Needs Fabric Loader 0.20 or newer and Java 25. Download `atlas-menu-1.0.0.jar` from the
+[releases](https://github.com/ardatz/atlas-menu/releases/latest) and put it into your `mods/` folder.
 
-### Renk profilleri
-
-| | |
-|---|---|
-| **Okyanus**<br>![Okyanus](docs/ekran/color-ocean.jpg) | **Orman**<br>![Orman](docs/ekran/color-forest.jpg) |
-| **Kızıl**<br>![Kızıl](docs/ekran/color-crimson.jpg) | **Gün batımı**<br>![Gün batımı](docs/ekran/color-sunset.jpg) |
-| **Gül**<br>![Gül](docs/ekran/color-rose.jpg) | **Gökkuşağı**<br>![Gökkuşağı](docs/ekran/color-rainbow.jpg) |
-
-### Sandık: arama, sıralama, boşaltma
-![Sandık: arama, sıralama, boşaltma](docs/ekran/chest.jpg)
-
-### Dil ekranı
-![Dil ekranı](docs/ekran/language.jpg)
-
-### Kayıtlı yerler
-![Kayıtlı yerler](docs/ekran/places.jpg)
-
-## Kurulum
-
-Fabric Loader 0.20 veya üzeri ve Java 25 gerekir. `atlas-menu-1.0.0.jar` dosyasını `mods/` klasörüne koyun.
-
-## Derleme
+## Building
 
 ```sh
 ./gradlew build
 ```
 
-Jar `build/libs/` içinde oluşur.
+The jar is written to `build/libs/`.
 
-## Lisans
+## Licence
 
-[GPL-3.0-only](LICENSE). Adwaita Sans yazı tipi kendi lisansıyla dağıtılır:
-[lisans metni](src/main/resources/assets/atlasmenu/font/adwaita_sans_license.txt).
+[GPL-3.0-only](LICENSE). The Adwaita Sans font is distributed under its own licence:
+[licence text](src/main/resources/assets/atlasmenu/font/adwaita_sans_license.txt).
