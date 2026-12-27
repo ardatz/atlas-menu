@@ -70,6 +70,18 @@ public abstract class InventoryScreenMixin {
         }
     }
 
+    /** Opening or closing the book on a narrow screen changes the panel's width, so the screen is laid out again. */
+    @Inject(method = "containerTick()V", at = @At("HEAD"))
+    private void atlasmenu$fitBook(CallbackInfo ci) {
+        InventoryScreen self = (InventoryScreen) (Object) this;
+        if (atlasmenu.AtlasVanilla.on() || this.atlasmenu$metrics == null || Minecraft.getInstance().player.hasInfiniteMaterials()) {
+            return;
+        }
+        if (AtlasInventoryLayout.computeMetrics(self.width, self.height).slim != this.atlasmenu$metrics.slim) {
+            self.resize(self.width, self.height);
+        }
+    }
+
     @Inject(
             method = "getRecipeBookButtonPosition()Lnet/minecraft/client/gui/navigation/ScreenPosition;",
             at = @At("HEAD"),

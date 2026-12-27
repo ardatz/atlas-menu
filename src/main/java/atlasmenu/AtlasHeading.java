@@ -33,7 +33,7 @@ public final class AtlasHeading {
 
     public static boolean shown() {
         Minecraft mc = Minecraft.getInstance();
-        return AtlasHud.Option.COMPASS.on() && mc.player != null && mc.level != null && !mc.debugEntries.isOverlayVisible();
+        return AtlasHud.Option.HEADING.on() && mc.player != null && mc.level != null && !mc.debugEntries.isOverlayVisible();
     }
 
     public static void draw(GuiGraphicsExtractor g, DeltaTracker delta) {

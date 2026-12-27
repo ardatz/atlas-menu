@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.inventory.Slot;
 import org.joml.Matrix3x2fStack;
 
@@ -21,6 +22,8 @@ import java.util.Map;
 public final class AtlasInventoryLayout {
     public static final class Metrics {
         public final boolean compact;
+        /** The recipe book is open and there is no room for both: the character column is left out. */
+        public final boolean slim;
         public final int imageWidth;
         public final int imageHeight;
         public final int outerPad;
@@ -43,21 +46,25 @@ public final class AtlasInventoryLayout {
         Metrics(int screenW, int screenH) {
             // compact already from GUI scale 3 at 1080p (640x360): the wide layout filled three quarters of the screen
             this.compact = isCompact(screenW, screenH);
+            int fullWidth = this.compact ? 8 + 108 + 7 + 190 + 8 : 12 + 142 + 10 + 220 + 12;
+            // tab rail, book, gap, panel and a margin, as AbstractRecipeBookScreenMixin measures it
+            this.slim = bookOpen() && 30 + 147 + (this.compact ? 8 : 10) + fullWidth + 12 > screenW;
             if (this.compact) {
                 this.outerPad = 8;
                 this.headerH = 20;
                 int cardGap = 7;
+                int columnGap = this.slim ? 0 : cardGap;
                 this.tileSize = 18;
                 this.tilePad = 1;
                 this.tileRadius = 4;
 
-                this.leftCardW = 108;
+                this.leftCardW = this.slim ? 0 : 108;
                 this.craftCardW = 190;
                 this.invCardW = 190;
-                this.imageWidth = this.outerPad + this.leftCardW + cardGap + this.invCardW + this.outerPad;
+                this.imageWidth = this.outerPad + this.leftCardW + columnGap + this.invCardW + this.outerPad;
 
                 int contentTop = this.outerPad + this.headerH;
-                this.craftCardX = this.outerPad + this.leftCardW + cardGap;
+                this.craftCardX = this.outerPad + this.leftCardW + columnGap;
                 this.craftCardY = contentTop;
                 this.craftCardH = 58;
                 this.craftArrowX = this.craftCardX + 55;
@@ -87,17 +94,18 @@ public final class AtlasInventoryLayout {
                 this.outerPad = 12;
                 this.headerH = 26;
                 int cardGap = 10;
+                int columnGap = this.slim ? 0 : cardGap;
                 this.tileSize = 20;
                 this.tilePad = 2;
                 this.tileRadius = 5;
 
-                this.leftCardW = 142;
+                this.leftCardW = this.slim ? 0 : 142;
                 this.craftCardW = 220;
                 this.invCardW = 220;
-                this.imageWidth = this.outerPad + this.leftCardW + cardGap + this.invCardW + this.outerPad;
+                this.imageWidth = this.outerPad + this.leftCardW + columnGap + this.invCardW + this.outerPad;
 
                 int contentTop = this.outerPad + this.headerH;
-                this.craftCardX = this.outerPad + this.leftCardW + cardGap;
+                this.craftCardX = this.outerPad + this.leftCardW + columnGap;
                 this.craftCardY = contentTop;
                 this.craftCardH = 74;
                 this.craftArrowX = this.craftCardX + 66;
@@ -131,6 +139,11 @@ public final class AtlasInventoryLayout {
     private static final Map<InventoryMenu, int[]> SAVED_ORIGINAL_POSITIONS = new IdentityHashMap<>();
 
     private AtlasInventoryLayout() {
+    }
+
+    private static boolean bookOpen() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.player != null && mc.player.getRecipeBook().isOpen(RecipeBookType.CRAFTING);
     }
 
     /** The one place deciding the small layout: slots, tiles and the hover box all have to agree. */
@@ -195,7 +208,7 @@ public final class AtlasInventoryLayout {
         }
 
         // 2. Armor column (5..8) + Offhand (45)
-        int armorX = m.leftCardX + (m.compact ? 9 : 13);
+        int armorX = m.slim ? -2000 : m.leftCardX + (m.compact ? 9 : 13);
         int armorY0 = m.leftCardY + (m.compact ? 22 : 31);
         int armorPitch = m.compact ? 24 : 30;
         for (int i = 0; i < InventoryMenu.ARMOR_SLOT_COUNT; i++) {
@@ -314,15 +327,16 @@ public final class AtlasInventoryLayout {
         }
 
         // 3. Left Card: Player Model + Armor & Offhand Column
+        int pedX = lp + m.modelX0;
+        int pedY = tp + m.modelY0;
+        int pedW = m.modelX1 - m.modelX0;
+        int pedH = m.modelY1 - m.modelY0;
+        if (!m.slim) {
         int lx = lp + m.leftCardX;
         int ly = tp + m.leftCardY;
         drawDashboardCard(g, font, lx, ly, m.leftCardW, m.leftCardH, cardR, atlasmenu.AtlasLang.t("KARAKTER"), 0x49D0C0, m.compact);
 
         // Recessed rounded pedestal behind the 3D player model
-        int pedX = lp + m.modelX0;
-        int pedY = tp + m.modelY0;
-        int pedW = m.modelX1 - m.modelX0;
-        int pedH = m.modelY1 - m.modelY0;
         AtlasTheme.fillRoundedRectGradient(g, pedX, pedY, pedW, pedH, 7,
                 AtlasTheme.withAlpha(0x0B091A, 0.86f),
                 AtlasTheme.withAlpha(0x16122E, 0.90f));
@@ -334,6 +348,8 @@ public final class AtlasInventoryLayout {
         // Subtle separator between armor and offhand
         int armorTileX = lx + (m.compact ? 8 : 11);
         g.fill(armorTileX, tp + m.armorDividerY, armorTileX + m.tileSize, tp + m.armorDividerY + 1, AtlasTheme.withAlpha(0x4E3F74, 0.65f));
+
+        }
 
         // 4. Right-Top Card: Crafting
         int cx = lp + m.craftCardX;
@@ -366,7 +382,7 @@ public final class AtlasInventoryLayout {
         if (menu != null && menu.slots != null) {
             for (int i = 0; i < menu.slots.size(); i++) {
                 Slot slot = menu.slots.get(i);
-                if (slot == null || !slot.isActive()) {
+                if (slot == null || !slot.isActive() || slot.x < 0) {
                     continue;
                 }
                 int tx = lp + slot.x - m.tilePad;
@@ -397,7 +413,7 @@ public final class AtlasInventoryLayout {
         }
 
         // 7. Vanilla 3D Player Model rendered cleanly inside the Left Card pedestal
-        if (mc != null && mc.player != null) {
+        if (!m.slim && mc != null && mc.player != null) {
             InventoryScreen.extractEntityInInventoryFollowsMouse(
                     g,
                     pedX,

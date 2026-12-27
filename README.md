@@ -65,7 +65,7 @@ A client-side UI mod for Minecraft **26.3** (Fabric): it redesigns the title scr
 
 ## Installation
 
-Needs Fabric Loader 0.20 or newer and Java 25. Download `atlas-menu-1.0.0.jar` from the
+Needs Fabric Loader 0.20 or newer and Java 25. Download `atlas-menu-1.0.1.jar` from the
 [releases](https://github.com/ardatz/atlas-menu/releases/latest) and put it into your `mods/` folder.
 
 ## Building

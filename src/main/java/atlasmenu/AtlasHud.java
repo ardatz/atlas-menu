@@ -42,6 +42,8 @@ public final class AtlasHud {
         EFFECTS("effects", true),
         CHAT("chat", true),
         COMPASS("compass", true),
+        /** The strip with the bearing at the top of the screen. */
+        HEADING("headingBar", true),
         INFO("info", true),
         HOTBAR("hotbar", true),
         TABLIST("tabList", true),

@@ -85,6 +85,7 @@ public final class AtlasCompass {
                 }
             }
         }
+        forgetGone(mc, dimension);
         // the place of death gets its own compass until the player is back there
         if (player.isDeadOrDying()) {
             if (!dead) {
@@ -108,6 +109,38 @@ public final class AtlasCompass {
         }
         while (LOCK.consumeClick()) {
             toggleLock(player, dimension);
+        }
+    }
+
+    /**
+     * Drops a home or portal target whose bed or portal has been broken. It can only be told while the chunk is loaded,
+     * so a target broken from far away disappears on the next visit.
+     */
+    private static void forgetGone(Minecraft mc, ResourceKey<Level> dimension) {
+        boolean nether = dimension == Level.NETHER;
+        if (!nether && dimension != Level.OVERWORLD) {
+            return;
+        }
+        for (String kind : new String[]{"last", "pin"}) {
+            String key = key(dimension, kind);
+            int[] at = parse(DATA.getProperty(key));
+            if (at == null || !mc.level.getChunkSource().hasChunk(at[0] >> 4, at[2] >> 4)) {
+                continue;
+            }
+            BlockPos pos = new BlockPos(at[0], at[1], at[2]);
+            boolean there = false;
+            if (nether) {
+                // the portal target is where the player arrived, so the portal blocks are around it
+                for (BlockPos near : BlockPos.betweenClosed(pos.offset(-2, -1, -2), pos.offset(2, 2, 2))) {
+                    there |= mc.level.getBlockState(near).is(Blocks.NETHER_PORTAL);
+                }
+            } else {
+                there = mc.level.getBlockState(pos).getBlock() instanceof BedBlock;
+            }
+            if (!there) {
+                DATA.remove(key);
+                save();
+            }
         }
     }
 

@@ -18,8 +18,8 @@ public final class AtlasHudScreen extends Screen {
         int w = 190;
         int x = this.width / 2 - w - 4;
         int x2 = this.width / 2 + 4;
-        int y = this.height / 2 - 100;
-        int footer = y + 196; // a little apart from the switches
+        int y = this.height / 2 - 112;
+        int footer = y + 220; // a little apart from the switches
         String original = atlasmenu.AtlasLang.t("Orijinal Minecraft görünümü");
         if (AtlasVanilla.on()) {
             addRenderableWidget(new net.minecraft.client.gui.components.StringWidget((this.width - this.font.width(this.title)) / 2, y,
@@ -37,17 +37,18 @@ public final class AtlasHudScreen extends Screen {
         row(AtlasHud.Option.EFFECTS, atlasmenu.AtlasLang.t("Efekt kartları"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x, y + 96, w);
         row(AtlasHud.Option.HOTBAR, atlasmenu.AtlasLang.t("Hotbar ve XP"), atlasmenu.AtlasLang.t("Temalı"), atlasmenu.AtlasLang.t("Klasik"), x, y + 120, w);
         row(AtlasHud.Option.CHAT, atlasmenu.AtlasLang.t("Sohbet teması"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x2, y, w);
-        row(AtlasHud.Option.COMPASS, atlasmenu.AtlasLang.t("Pusula"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x2, y + 24, w);
-        row(AtlasHud.Option.INFO, atlasmenu.AtlasLang.t("Koordinat ve saat"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x2, y + 48, w);
-        row(AtlasHud.Option.TABLIST, atlasmenu.AtlasLang.t("Tab listesi"), atlasmenu.AtlasLang.t("Temalı"), atlasmenu.AtlasLang.t("Klasik"), x2, y + 72, w);
-        row(AtlasHud.Option.BOSS, atlasmenu.AtlasLang.t("Boss barı"), atlasmenu.AtlasLang.t("Temalı"), atlasmenu.AtlasLang.t("Klasik"), x2, y + 96, w);
-        row(AtlasHud.Option.SIDEBAR, atlasmenu.AtlasLang.t("Skor tablosu"), atlasmenu.AtlasLang.t("Temalı"), atlasmenu.AtlasLang.t("Klasik"), x2, y + 120, w);
+        row(AtlasHud.Option.COMPASS, atlasmenu.AtlasLang.t("Ev ve portal pusulası"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x2, y + 24, w);
+        row(AtlasHud.Option.HEADING, atlasmenu.AtlasLang.t("Üst pusula çubuğu"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x2, y + 48, w);
+        row(AtlasHud.Option.INFO, atlasmenu.AtlasLang.t("Koordinat ve saat"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x2, y + 72, w);
+        row(AtlasHud.Option.TABLIST, atlasmenu.AtlasLang.t("Tab listesi"), atlasmenu.AtlasLang.t("Temalı"), atlasmenu.AtlasLang.t("Klasik"), x2, y + 96, w);
+        row(AtlasHud.Option.BOSS, atlasmenu.AtlasLang.t("Boss barı"), atlasmenu.AtlasLang.t("Temalı"), atlasmenu.AtlasLang.t("Klasik"), x2, y + 120, w);
+        row(AtlasHud.Option.SIDEBAR, atlasmenu.AtlasLang.t("Skor tablosu"), atlasmenu.AtlasLang.t("Temalı"), atlasmenu.AtlasLang.t("Klasik"), x2, y + 144, w);
         row(AtlasHud.Option.DURABILITY, atlasmenu.AtlasLang.t("Kırılma uyarısı"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x, y + 144, w);
-        addRenderableWidget(new AtlasRowButton(x2, y + 168, w, 20, original,
+        addRenderableWidget(new AtlasRowButton(x2, y + 192, w, 20, original,
                 () -> atlasmenu.AtlasLang.t("Kapalı"), () -> false, true, AtlasVanilla::toggle));
         row(AtlasHud.Option.MOUSE, atlasmenu.AtlasLang.t("Fare kolaylıkları"), atlasmenu.AtlasLang.t("Açık"), atlasmenu.AtlasLang.t("Kapalı"), x, y + 168, w);
         addRenderableWidget(Button.builder(Component.literal(atlasmenu.AtlasLang.t("Kayıtlı yerler")),
-                b -> this.minecraft.gui.setScreen(new AtlasPlacesScreen())).bounds(x2, y + 144, w, 20).build());
+                b -> this.minecraft.gui.setScreen(new AtlasPlacesScreen())).bounds(x2, y + 168, w, 20).build());
         addRenderableWidget(Button.builder(Component.literal(atlasmenu.AtlasLang.t("Tema ve renkler")),
                 b -> this.minecraft.gui.setScreen(new AtlasThemeScreen(this))).bounds(x, footer, w, 20).build());
         addRenderableWidget(Button.builder(Component.literal(atlasmenu.AtlasLang.t("Tamam")), b -> onClose()).bounds(x2, footer, w, 20).build());
